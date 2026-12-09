@@ -1,0 +1,7 @@
+# Ignore environment files containing secrets while keeping .env.example templates
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example

@@ -39,6 +39,8 @@ public class AdminDtos {
 
     public record SpinLogDto(
             Long id,
+            String betId,
+            String sessionId,
             String playerId,
             String playerUsername,
             BigDecimal betAmount,
@@ -51,8 +53,17 @@ public class AdminDtos {
             boolean freeSpin,
             boolean triggeredFeature,
             int winningLinesCount,
+            String gridSummary,
             BigDecimal profitMarginTargetAtSpin,
             Instant createdAt
+    ) {}
+
+    public record PagedResponse<T>(
+            List<T> items,
+            int page,
+            int size,
+            long totalElements,
+            int totalPages
     ) {}
 
     public record PlayerSummaryDto(

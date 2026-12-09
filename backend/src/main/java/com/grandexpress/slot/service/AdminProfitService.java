@@ -78,13 +78,8 @@ public class AdminProfitService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Config missing"));
 
         List<SpinLogDto> recentSpins = spinRepo.findAllByOrderByCreatedAtDesc(PageRequest.of(0, 40)).stream()
-                .map(s -> new SpinLogDto(
-                        s.getId(), s.getPlayerId(), s.getPlayerUsername(),
-                        s.getBetAmount(), s.getLineWinAmount(), s.getCoinBonusAmount(),
-                        s.getJackpotWinAmount(), s.getTotalPayout(), s.getHouseNetProfit(),
-                        s.getWinMultiplier(), s.isFreeSpin(), s.isTriggeredFeature(),
-                        s.getWinningLinesCount(), s.getProfitMarginTargetAtSpin(), s.getCreatedAt()
-                )).toList();
+                .map(this::toSpinLogDto)
+                .toList();
 
         List<PlayerSummaryDto> players = playerRepo.findAll().stream()
                 .map(p -> new PlayerSummaryDto(
@@ -249,5 +244,38 @@ public class AdminProfitService {
         if (val.compareTo(new BigDecimal(min)) < 0 || val.compareTo(new BigDecimal(max)) > 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, label + " must be between " + min + " and " + max);
         }
+    }
+
+    @Transactional(readOnly = true)
+    public PagedResponse<SpinLogDto> getPagedRounds(int page, int size, String mode, String search) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(100, Math.max(1, size));
+        String safeMode = (mode != null && !mode.isBlank()) ? mode.trim().toUpperCase() : "ALL";
+        String safeSearch = search != null ? search.trim() : "";
+
+        var result = spinRepo.searchPaged(safeMode, safeSearch, PageRequest.of(safePage, safeSize));
+        List<SpinLogDto> items = result.getContent().stream().map(this::toSpinLogDto).toList();
+        return new PagedResponse<>(items, result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
+    }
+
+    @Transactional(readOnly = true)
+    public PagedResponse<AuditLogDto> getPagedAuditLogs(int page, int size) {
+        int safePage = Math.max(0, page);
+        int safeSize = Math.min(100, Math.max(1, size));
+        var result = auditRepo.findByOrderByCreatedAtDesc(PageRequest.of(safePage, safeSize));
+        List<AuditLogDto> items = result.getContent().stream()
+                .map(l -> new AuditLogDto(l.getId(), l.getAction(), l.getDetails(), l.getActor(), l.getCreatedAt()))
+                .toList();
+        return new PagedResponse<>(items, result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
+    }
+
+    private SpinLogDto toSpinLogDto(com.grandexpress.slot.model.SpinRecord s) {
+        return new SpinLogDto(
+                s.getId(), s.getBetId(), s.getSessionId(), s.getPlayerId(), s.getPlayerUsername(),
+                s.getBetAmount(), s.getLineWinAmount(), s.getCoinBonusAmount(),
+                s.getJackpotWinAmount(), s.getTotalPayout(), s.getHouseNetProfit(),
+                s.getWinMultiplier(), s.isFreeSpin(), s.isTriggeredFeature(),
+                s.getWinningLinesCount(), s.getGridSummary(), s.getProfitMarginTargetAtSpin(), s.getCreatedAt()
+        );
     }
 }

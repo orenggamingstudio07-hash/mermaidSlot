@@ -18,7 +18,7 @@ export default function PaytableModal({ open, onClose, paytable, betAmount }) {
 
         <div className="text-center mb-5">
           <div className="text-xs font-bold tracking-[0.3em] text-cyan-300 uppercase">
-            Mermaid Pearl Kingdom • 50 Paylines
+            Mermaid Slot • 50 Paylines
           </div>
           <h2 className="font-deco text-2xl sm:text-3xl font-black text-amber-100 mt-1">
             Paytable & Mermaid Pearl Feature

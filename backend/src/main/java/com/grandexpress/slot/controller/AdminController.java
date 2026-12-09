@@ -55,4 +55,26 @@ public class AdminController {
         adminService.validateToken(auth);
         return adminService.resetLedgerStats();
     }
+
+    @GetMapping("/rounds")
+    public PagedResponse<SpinLogDto> getRounds(
+            @RequestHeader(value = "Authorization", required = false) String auth,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "ALL") String mode,
+            @RequestParam(required = false) String search
+    ) {
+        adminService.validateToken(auth);
+        return adminService.getPagedRounds(page, size, mode, search);
+    }
+
+    @GetMapping("/audit")
+    public PagedResponse<AuditLogDto> getAuditLogs(
+            @RequestHeader(value = "Authorization", required = false) String auth,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        adminService.validateToken(auth);
+        return adminService.getPagedAuditLogs(page, size);
+    }
 }

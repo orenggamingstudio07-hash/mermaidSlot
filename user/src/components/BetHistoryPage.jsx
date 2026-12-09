@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Check, Copy, History, RefreshCw, Search } from 'lucide-react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, History, RefreshCw, Search } from 'lucide-react';
 import { soundEngine } from '../audio/soundEngine';
 
 function formatINR(num) {
@@ -28,6 +28,8 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState('ALL');
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
   const [copiedKey, setCopiedKey] = useState(null);
 
   const loadHistory = useCallback(async (isManual = false) => {
@@ -98,6 +100,13 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
       bestMult,
     };
   }, [filteredRecords]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRecords.length / pageSize));
+  const safePage = Math.min(page, totalPages - 1);
+  const pagedRecords = useMemo(
+    () => filteredRecords.slice(safePage * pageSize, (safePage + 1) * pageSize),
+    [filteredRecords, safePage, pageSize]
+  );
 
   return (
     <div className="relative z-40 w-full h-[100dvh] overflow-y-auto bg-[radial-gradient(circle_at_top,#0a4569_0%,#031d33_55%,#010d18_100%)] text-white px-3 sm:px-6 py-4 sm:py-6">
@@ -194,7 +203,10 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(0);
+              }}
               placeholder="Search by Bet ID or Session ID..."
               className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#021220] border border-cyan-300/30 text-xs sm:text-sm text-white placeholder:text-cyan-200/45 focus:outline-none focus:border-amber-300"
             />
@@ -209,7 +221,10 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setFilterMode(tab.id)}
+                onClick={() => {
+                  setFilterMode(tab.id);
+                  setPage(0);
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                   filterMode === tab.id
                     ? 'gold-bevel-btn text-[#2b0903]'
@@ -249,7 +264,7 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-cyan-300/15">
-                  {filteredRecords.map((item) => {
+                  {pagedRecords.map((item) => {
                     const betId = item.betId || `BET-${String(item.id || '').padStart(6, '0')}`;
                     const sesId = item.sessionId || 'SES-LEGACY';
                     const payout = Number(item.totalPayout || 0);
@@ -324,7 +339,7 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
 
             {/* Mobile Card List */}
             <div className="grid grid-cols-1 gap-2.5 md:hidden">
-              {filteredRecords.map((item) => {
+              {pagedRecords.map((item) => {
                 const betId = item.betId || `BET-${String(item.id || '').padStart(6, '0')}`;
                 const sesId = item.sessionId || 'SES-LEGACY';
                 const payout = Number(item.totalPayout || 0);
@@ -401,6 +416,58 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
                   </div>
                 );
               })}
+            </div>
+
+            {/* Pagination Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/25 bg-[#031b2e]/90 px-4 py-2.5 text-xs text-cyan-100">
+              <div className="flex items-center gap-2.5">
+                <span>
+                  Showing{' '}
+                  <span className="font-bold text-white">
+                    {filteredRecords.length === 0 ? 0 : safePage * pageSize + 1}–
+                    {Math.min(filteredRecords.length, (safePage + 1) * pageSize)}
+                  </span>{' '}
+                  of <span className="font-bold text-white">{filteredRecords.length}</span>
+                </span>
+                <select
+                  value={pageSize}
+                  onChange={(e) => {
+                    setPageSize(Number(e.target.value));
+                    setPage(0);
+                  }}
+                  className="rounded-lg bg-[#021220] border border-cyan-300/35 px-2 py-1 text-xs font-bold text-cyan-100 cursor-pointer"
+                >
+                  {[10, 20, 50].map((sz) => (
+                    <option key={sz} value={sz}>
+                      {sz} / page
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={safePage <= 0}
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#04243c] border border-cyan-300/30 hover:bg-[#073354] text-cyan-100 font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <span>Prev</span>
+                </button>
+                <span className="px-2 font-bold text-amber-200 tabular-nums">
+                  {safePage + 1} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage + 1 >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#04243c] border border-cyan-300/30 hover:bg-[#073354] text-cyan-100 font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </>
         )}
