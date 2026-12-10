@@ -863,7 +863,7 @@ function App() {
         {/* Top Center Seashell & Giant Pearl Crest + Active Free Spins indicator */}
         <div className="w-full flex items-end justify-center relative -mb-3.5 sm:-mb-6 z-30 pointer-events-none">
           <img
-            src="/assets/mermaid/crest-shell-pearl.png"
+            src="/assets/mermaid/crest-shell-pearl.webp"
             alt="Mermaid Pearl Crest"
             loading="eager"
             decoding="async"

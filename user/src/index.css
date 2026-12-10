@@ -312,19 +312,36 @@
   will-change: transform, opacity;
 }
 
-@keyframes sunRaySwing {
+@keyframes sunRayCalmA {
   0%, 100% {
-    transform: rotate(-3deg) scaleY(1);
-    opacity: 0.28;
+    transform: translate3d(-1.2%, 0, 0) rotate(-1.4deg) scaleX(1);
+    opacity: 0.24;
   }
   50% {
-    transform: rotate(3deg) scaleY(1.05);
-    opacity: 0.45;
+    transform: translate3d(1.4%, 0, 0) rotate(1.4deg) scaleX(1.04);
+    opacity: 0.38;
   }
 }
 
-.animate-sunray-swing {
-  animation: sunRaySwing 11s ease-in-out infinite;
+@keyframes sunRayCalmB {
+  0%, 100% {
+    transform: translate3d(1.5%, 0, 0) rotate(1.2deg) scaleY(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(-1.5%, 0, 0) rotate(-1.1deg) scaleY(1.04);
+    opacity: 0.32;
+  }
+}
+
+.animate-sunray-calm-a {
+  animation: sunRayCalmA 24s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.animate-sunray-calm-b {
+  animation: sunRayCalmB 31s ease-in-out infinite;
   transform-origin: top center;
   will-change: transform, opacity;
 }

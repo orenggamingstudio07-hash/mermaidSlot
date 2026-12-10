@@ -5,20 +5,20 @@ import App from './App.jsx';
 
 // Preload and decode all Mermaid slot textures immediately into GPU memory
 const PRELOAD_ASSETS = [
-  '/assets/mermaid/bg-sea.jpg',
-  '/assets/mermaid/table-frame.png',
-  '/assets/mermaid/crest-shell-pearl.png',
-  '/assets/mermaid/sym-wild.png',
-  '/assets/mermaid/sym-coin.png',
-  '/assets/mermaid/sym-mermaid.png',
-  '/assets/mermaid/sym-poseidon.png',
-  '/assets/mermaid/sym-chest.png',
-  '/assets/mermaid/sym-ring.png',
-  '/assets/mermaid/sym-chalice.png',
-  '/assets/mermaid/sym-club.png',
-  '/assets/mermaid/sym-heart.png',
-  '/assets/mermaid/sym-diamond.png',
-  '/assets/mermaid/sym-spade.png',
+  '/assets/mermaid/bg-sea.webp',
+  '/assets/mermaid/table-frame.webp',
+  '/assets/mermaid/crest-shell-pearl.webp',
+  '/assets/mermaid/sym-wild.webp',
+  '/assets/mermaid/sym-coin.webp',
+  '/assets/mermaid/sym-mermaid.webp',
+  '/assets/mermaid/sym-poseidon.webp',
+  '/assets/mermaid/sym-chest.webp',
+  '/assets/mermaid/sym-ring.webp',
+  '/assets/mermaid/sym-chalice.webp',
+  '/assets/mermaid/sym-club.webp',
+  '/assets/mermaid/sym-heart.webp',
+  '/assets/mermaid/sym-diamond.webp',
+  '/assets/mermaid/sym-spade.webp',
 ];
 
 PRELOAD_ASSETS.forEach((src) => {

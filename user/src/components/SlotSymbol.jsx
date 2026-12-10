@@ -1,17 +1,17 @@
 import React, { memo, useState } from 'react';
 
 const SYMBOL_ASSETS = {
-  WILD: { src: '/assets/mermaid/sym-wild.png', shape: 'alpha', animated: true },
-  COIN: { src: '/assets/mermaid/sym-coin.png', shape: 'circle', animated: true },
-  LADY: { src: '/assets/mermaid/sym-mermaid.png', shape: 'tile', animated: true },
-  GENTLEMAN: { src: '/assets/mermaid/sym-poseidon.png', shape: 'tile', animated: true },
-  PIANO: { src: '/assets/mermaid/sym-chest.png', shape: 'tile', animated: true },
-  RING: { src: '/assets/mermaid/sym-ring.png', shape: 'tile', animated: true },
-  COCKTAIL: { src: '/assets/mermaid/sym-chalice.png', shape: 'tile', animated: true },
-  CLUB: { src: '/assets/mermaid/sym-club.png', shape: 'alpha', animated: false },
-  HEART: { src: '/assets/mermaid/sym-heart.png', shape: 'alpha', animated: false },
-  DIAMOND: { src: '/assets/mermaid/sym-diamond.png', shape: 'alpha', animated: false },
-  SPADE: { src: '/assets/mermaid/sym-spade.png', shape: 'alpha', animated: false },
+  WILD: { src: '/assets/mermaid/sym-wild.webp', shape: 'alpha', animated: true },
+  COIN: { src: '/assets/mermaid/sym-coin.webp', shape: 'circle', animated: true },
+  LADY: { src: '/assets/mermaid/sym-mermaid.webp', shape: 'tile', animated: true },
+  GENTLEMAN: { src: '/assets/mermaid/sym-poseidon.webp', shape: 'tile', animated: true },
+  PIANO: { src: '/assets/mermaid/sym-chest.webp', shape: 'tile', animated: true },
+  RING: { src: '/assets/mermaid/sym-ring.webp', shape: 'tile', animated: true },
+  COCKTAIL: { src: '/assets/mermaid/sym-chalice.webp', shape: 'tile', animated: true },
+  CLUB: { src: '/assets/mermaid/sym-club.webp', shape: 'alpha', animated: false },
+  HEART: { src: '/assets/mermaid/sym-heart.webp', shape: 'alpha', animated: false },
+  DIAMOND: { src: '/assets/mermaid/sym-diamond.webp', shape: 'alpha', animated: false },
+  SPADE: { src: '/assets/mermaid/sym-spade.webp', shape: 'alpha', animated: false },
 };
 
 const OCTAGON_CLIP =

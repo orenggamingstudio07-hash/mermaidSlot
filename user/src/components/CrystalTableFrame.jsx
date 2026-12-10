@@ -9,10 +9,11 @@ export const CrystalTableFrame = memo(function CrystalTableFrame({ children }) {
     <div className="relative w-full select-none">
       {/* Generated Crystal-Water & Golden Wave Table Frame Image */}
       <img
-        src="/assets/mermaid/table-frame.png"
+        src="/assets/mermaid/table-frame.webp"
         alt="Mermaid Sea Slot Frame"
         loading="eager"
         decoding="async"
+        fetchPriority="high"
         draggable={false}
         className="w-full h-auto block pointer-events-none drop-shadow-[0_18px_48px_rgba(1,12,26,0.9)]"
       />

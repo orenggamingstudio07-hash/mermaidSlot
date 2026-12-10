@@ -189,10 +189,11 @@ export const SceneryBackdrop = memo(function SceneryBackdrop() {
         style={{ transform: 'scale(1.05)' }}
       >
         <img
-          src="/assets/mermaid/bg-sea.jpg"
+          src="/assets/mermaid/bg-sea.webp"
           alt="Mermaid Kingdom Underwater Background"
           loading="eager"
           decoding="async"
+          fetchPriority="high"
           className="w-full h-full object-cover animate-ocean-sway brightness-[0.86] contrast-[1.08] saturate-[1.08]"
         />
       </div>
@@ -206,12 +207,23 @@ export const SceneryBackdrop = memo(function SceneryBackdrop() {
         }}
       />
 
-      {/* Animated Bright Turquoise Sunbeams + Swimming Fish Silhouettes at Top Center */}
+      {/* Slow, Calm Volumetric Underwater Sunbeams + Swimming Fish Silhouettes */}
       <div
-        className="absolute -top-10 left-[12%] right-[12%] h-[82%] mix-blend-screen animate-sunray-swing"
+        className="absolute -top-12 left-[6%] right-[6%] h-[88%] mix-blend-screen animate-sunray-calm-a blur-[6px]"
         style={{
           background:
-            'conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(165, 243, 252, 0.45) 10deg, transparent 20deg, rgba(224, 242, 254, 0.42) 30deg, transparent 42deg, rgba(103, 232, 249, 0.38) 52deg, transparent 65deg)',
+            'conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(165, 243, 252, 0.34) 8deg, transparent 18deg, rgba(224, 242, 254, 0.32) 28deg, transparent 40deg, rgba(103, 232, 249, 0.28) 50deg, transparent 64deg)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 58%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 58%, transparent 100%)',
+        }}
+      />
+      <div
+        className="absolute -top-14 left-[14%] right-[14%] h-[82%] mix-blend-screen animate-sunray-calm-b blur-[10px]"
+        style={{
+          background:
+            'conic-gradient(from 168deg at 48% 0%, transparent 0deg, rgba(186, 230, 253, 0.28) 12deg, transparent 24deg, rgba(103, 232, 249, 0.26) 36deg, transparent 52deg)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 55%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 55%, transparent 100%)',
         }}
       />
       <svg viewBox="0 0 400 90" className="absolute top-3 left-1/2 -translate-x-1/2 w-72 sm:w-96 opacity-35 pointer-events-none">
