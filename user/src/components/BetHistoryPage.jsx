@@ -109,7 +109,7 @@ export default function BetHistoryPage({ onBack, playerId, currentSessionId, bal
   );
 
   return (
-    <div className="relative z-40 w-full h-[100dvh] overflow-y-auto bg-[radial-gradient(circle_at_top,#0a4569_0%,#031d33_55%,#010d18_100%)] text-white px-3 sm:px-6 py-4 sm:py-6">
+    <div className="relative z-40 w-full h-full overflow-y-auto bg-[radial-gradient(circle_at_top,#0a4569_0%,#031d33_55%,#010d18_100%)] text-white px-3 sm:px-6 py-4 sm:py-6">
       <div className="max-w-6xl mx-auto flex flex-col gap-4">
         {/* Header Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-300/35 bg-[#042238]/85 px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md">

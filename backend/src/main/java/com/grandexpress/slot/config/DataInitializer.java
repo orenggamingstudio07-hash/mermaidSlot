@@ -10,6 +10,7 @@ import com.grandexpress.slot.repository.PlayerAccountRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
 
@@ -19,8 +20,11 @@ public class DataInitializer {
     @Bean
     CommandLineRunner seedDefaults(GameProfitConfigRepository configRepo,
                                    PlayerAccountRepository playerRepo,
-                                   AdminAuditLogRepository auditRepo) {
+                                   AdminAuditLogRepository auditRepo,
+                                   JdbcTemplate jdbcTemplate) {
         return args -> {
+            // Backfill @Version on existing rows created before optimistic locking was added
+            jdbcTemplate.update("UPDATE player_accounts SET version = 0 WHERE version IS NULL");
             if (configRepo.findById(1L).isEmpty()) {
                 GameProfitConfig config = new GameProfitConfig();
                 config.setId(1L);
@@ -42,7 +46,7 @@ public class DataInitializer {
 
                 auditRepo.save(new AdminAuditLog(
                         "SYSTEM_INIT",
-                        "Initialized Grand Express Slot with 15.00% House Profit Margin (85.00% RTP) and ₹140,000.00 Grand Jackpot",
+                        "Initialized Mermaid Slot with 15.00% House Profit Margin (85.00% RTP) and ₹140,000.00 Grand Jackpot",
                         "system"
                 ));
             }

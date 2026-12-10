@@ -128,12 +128,36 @@
 }
 
 .cabinet-max-width {
-  max-width: min(980px, calc((100dvh - 235px) * 1.565));
+  max-width: min(980px, calc((100dvh - 175px) * 1.565));
 }
 
-@media (min-width: 640px) {
+.mobile-landscape-stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+}
+
+/* Force horizontal landscape presentation on mobile portrait screens */
+@media (max-width: 767px) and (orientation: portrait) {
+  .mobile-landscape-stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+
   .cabinet-max-width {
-    max-width: min(980px, calc((100vh - 175px) * 1.565));
+    max-width: min(740px, calc((100dvw - 92px) * 1.565));
+  }
+}
+
+/* Compact horizontal sizing for mobile physical landscape */
+@media (max-height: 540px) and (orientation: landscape) {
+  .cabinet-max-width {
+    max-width: min(760px, calc((100dvh - 92px) * 1.565));
   }
 }
 

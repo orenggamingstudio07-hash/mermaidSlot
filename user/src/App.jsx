@@ -734,14 +734,12 @@ function App() {
   };
 
   return (
-    <div className="relative w-screen h-[100dvh] overflow-hidden flex flex-col items-center justify-between sm:justify-center px-2.5 sm:px-6 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] sm:py-4">
+    <div className="mobile-landscape-stage overflow-hidden flex flex-col items-center justify-center px-3 sm:px-6 py-1.5 sm:py-4">
       <SceneryBackdrop />
 
-      {/* Top Structured HUD Bar on Mobile; Fixed Corner Badges on Desktop */}
-      <div className="w-full flex items-start justify-between gap-2 z-40 shrink-0 sm:contents">
-        {/* Top-Left Corner: Crowned GRAND PEARL Jackpot Plaque */}
-        <div className="sm:fixed sm:top-2 sm:left-3.5 sm:z-40">
-          <div className="relative pt-2.5 sm:pt-3.5">
+      {/* Top-Left Corner: Crowned GRAND PEARL Jackpot Plaque */}
+      <div className="fixed top-1.5 left-2.5 sm:top-2 sm:left-3.5 z-40">
+        <div className="relative pt-2.5 sm:pt-3.5">
             {/* 3D Metallic Gold Royal Crown */}
             <svg
               viewBox="0 0 84 36"
@@ -793,7 +791,7 @@ function App() {
         </div>
 
         {/* Top-Right Utility HUD */}
-        <div className="pt-2 sm:pt-0 sm:fixed sm:top-2 sm:right-2.5 sm:z-40 flex items-center gap-1.5">
+        <div className="fixed top-1.5 right-2.5 sm:top-2 sm:right-3.5 z-40 flex items-center gap-1.5">
           {launchSession.username && (
             <div className="hidden md:flex items-center px-2.5 py-1 rounded-full bg-[#042138]/85 border border-cyan-300/40 text-[11px] font-bold text-cyan-100">
               {launchSession.username}
@@ -853,8 +851,6 @@ function App() {
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
         </div>
-      </div>
-
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-5 py-2 rounded-full bg-rose-950/95 border border-amber-400 text-amber-100 text-xs sm:text-sm font-bold shadow-2xl">
@@ -977,45 +973,57 @@ function App() {
           </div>
         </CrystalTableFrame>
 
-        {/* Bottom Floating 3D Atlantis Gold & Crystal-Water Console (Symmetric 2-row cockpit on mobile, single pill on desktop) */}
-        <div className="w-full sm:w-[97%] mt-2 sm:-mt-2 z-20 rounded-[22px] sm:rounded-full p-[2px] gold-frame-outer shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_26px_rgba(34,211,238,0.22)] relative shrink-0">
-          <div className="w-full rounded-[20px] sm:rounded-full ocean-console-dock border border-cyan-200/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-1.5 md:gap-2.5 px-2.5 py-2 sm:px-3.5 md:px-5 sm:py-2 relative">
+        {/* Bottom Floating 3D Atlantis Gold & Crystal-Water Horizontal Console */}
+        <div className="w-[97%] -mt-1.5 sm:-mt-2 z-20 rounded-full p-[2px] gold-frame-outer shadow-[0_14px_36px_rgba(0,0,0,0.85),0_0_26px_rgba(34,211,238,0.22)] relative shrink-0">
+          <div className="w-full rounded-full ocean-console-dock border border-cyan-200/35 flex flex-row items-center justify-between gap-1.5 md:gap-2.5 px-2.5 sm:px-3.5 md:px-5 py-1 md:py-2 relative">
             {/* Subtle top glass specular highlight */}
             <div className="pointer-events-none absolute inset-x-8 top-[1px] h-[1px] bg-gradient-to-r from-transparent via-cyan-100/60 to-transparent" />
 
-            {/* Mobile Row 1: Symmetric 50/50 TOTAL BET + WIN/READY; Desktop flattens via sm:contents */}
-            <div className="grid grid-cols-2 gap-2 w-full items-center sm:contents">
-              {/* TOTAL BET Capsule */}
-              <div className="flex flex-col items-center w-full sm:w-auto sm:order-2">
-                <div className="w-full sm:w-auto p-[1.5px] rounded-full bg-gradient-to-b from-[#fff1b8] via-[#d99b26] to-[#7c4a08] shadow-[0_5px_14px_rgba(0,0,0,0.7)]">
-                  <div className="flex items-center justify-between rounded-full overflow-hidden bg-[#031c32]/95 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85)]">
+            {/* Left Group: Info Medallion + TOTAL BET */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <button
+                onClick={() => {
+                  soundEngine.playButtonClick();
+                  setShowPaytable(true);
+                }}
+                className="p-[2px] rounded-full gold-frame-outer shadow-[0_4px_14px_rgba(0,0,0,0.75)] cursor-pointer transition-transform hover:scale-105 active:scale-95 shrink-0"
+                title="Paytable & Rules"
+              >
+                <span className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full tactile-sea-key border border-cyan-200/30 flex items-center justify-center font-serif italic font-black text-sm sm:text-lg md:text-xl text-[#fde68a] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+                  i
+                </span>
+              </button>
+
+              <div className="flex flex-col items-center">
+                <div className="p-[1.5px] rounded-full bg-gradient-to-b from-[#fff1b8] via-[#d99b26] to-[#7c4a08] shadow-[0_5px_14px_rgba(0,0,0,0.7)]">
+                  <div className="flex items-center rounded-full overflow-hidden bg-[#031c32]/95 shadow-[inset_0_2px_8px_rgba(0,0,0,0.85)]">
                     <button
                       onClick={() => changeBet(-1)}
                       disabled={isBusy || freeSpinsRemaining > 0 || betIndex <= 0}
-                      className="w-8 sm:w-9 h-9 gold-bevel-btn text-[#3b2003] font-black text-lg sm:text-xl flex items-center justify-center cursor-pointer disabled:opacity-40 transition shrink-0"
+                      className="w-7 sm:w-8 md:w-9 h-7 sm:h-8 md:h-9 gold-bevel-btn text-[#3b2003] font-black text-base sm:text-lg md:text-xl flex items-center justify-center cursor-pointer disabled:opacity-40 transition shrink-0"
                       aria-label="Decrease bet"
                     >
                       −
                     </button>
-                    <div className="px-1.5 sm:px-3.5 md:px-5 py-0.5 text-center flex-1 sm:flex-none sm:min-w-[96px] md:min-w-[112px] border-x border-amber-300/30 bg-[linear-gradient(180deg,rgba(8,52,84,0.65)_0%,rgba(2,20,38,0.95)_100%)]">
-                      <div className="text-xs sm:text-base font-black text-white leading-tight tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                        ₹{formatINR(currentBet)}
+                    <div className="px-2 sm:px-3.5 md:px-5 py-0.5 text-center min-w-[74px] sm:min-w-[96px] md:min-w-[112px] border-x border-amber-300/30 bg-[linear-gradient(180deg,rgba(8,52,84,0.65)_0%,rgba(2,20,38,0.95)_100%)]">
+                      <div className="text-[11px] sm:text-sm md:text-base font-black text-white leading-tight tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                        {currencySym}{formatINR(currentBet, launchSession.currency)}
                       </div>
-                      <div className="text-[7px] sm:text-[9px] font-bold tracking-[0.16em] sm:tracking-[0.18em] text-cyan-200/85 uppercase leading-none">
+                      <div className="text-[6px] sm:text-[8px] md:text-[9px] font-bold tracking-[0.16em] text-cyan-200/85 uppercase leading-none">
                         {freeSpinsRemaining > 0 ? 'FREE BET' : 'TOTAL BET'}
                       </div>
                     </div>
                     <button
                       onClick={() => changeBet(1)}
                       disabled={isBusy || freeSpinsRemaining > 0 || betIndex >= betOptions.length - 1}
-                      className="w-8 sm:w-9 h-9 gold-bevel-btn text-[#3b2003] font-black text-lg sm:text-xl flex items-center justify-center cursor-pointer disabled:opacity-40 transition shrink-0"
+                      className="w-7 sm:w-8 md:w-9 h-7 sm:h-8 md:h-9 gold-bevel-btn text-[#3b2003] font-black text-base sm:text-lg md:text-xl flex items-center justify-center cursor-pointer disabled:opacity-40 transition shrink-0"
                       aria-label="Increase bet"
                     >
                       +
                     </button>
                   </div>
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 text-[9px] font-bold tracking-[0.2em] text-amber-200/90 mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                <div className="hidden sm:flex items-center gap-1.5 text-[8px] md:text-[9px] font-bold tracking-[0.2em] text-amber-200/90 mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                   <span className="w-3 h-[1px] bg-gradient-to-r from-transparent to-amber-300/80" />
                   <span className="w-1 h-1 rounded-full bg-amber-300/85" />
                   <span>PLAYING 50 LINES</span>
@@ -1023,71 +1031,102 @@ function App() {
                   <span className="w-3 h-[1px] bg-gradient-to-l from-transparent to-amber-300/80" />
                 </div>
               </div>
+            </div>
 
-              {/* Center Sculpted Gold & Pearl-Studded WIN / READY Jewel Plaque */}
-              <div className="w-full sm:flex-1 min-w-0 sm:min-w-[140px] sm:max-w-[235px] sm:mx-1 gold-win-capsule border-2 border-[#fff3bd] rounded-full p-[2px] sm:p-[3px] relative sm:order-3">
-                {/* Flanking Pearl Studs */}
-                <span className="hidden sm:block absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_55%,#92400e_100%)] shadow-[0_0_6px_rgba(255,243,189,0.9)]" />
-                <span className="hidden sm:block absolute right-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_55%,#92400e_100%)] shadow-[0_0_6px_rgba(255,243,189,0.9)]" />
-                <div className="relative overflow-hidden rounded-full bg-[linear-gradient(180deg,rgba(7,49,82,0.95)_0%,rgba(3,25,46,0.98)_55%,rgba(2,16,32,0.99)_100%)] border border-[#fef08a]/50 px-2.5 sm:px-7 py-0.5 sm:py-1 text-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.85)]">
-                  <div className="pointer-events-none absolute inset-x-3 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/15 to-transparent" />
-                  <div className="relative text-sm sm:text-2xl font-black text-white tracking-tight min-h-[19px] sm:min-h-[28px] flex items-center justify-center tabular-nums drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                    {displayedWin > 0 ? (
-                      <span className="text-[#fef08a] drop-shadow-[0_0_12px_rgba(251,191,36,0.65)]">
-                        ₹{formatINR(displayedWin)}
-                      </span>
-                    ) : (
-                      <span className="font-deco tracking-[0.2em] text-[#fff3bd]">READY</span>
-                    )}
-                  </div>
-                  <div className="relative text-[7px] sm:text-[10px] font-extrabold tracking-[0.28em] text-cyan-200/90 uppercase leading-none">
-                    WIN
-                  </div>
+            {/* Center Sculpted Gold & Pearl-Studded WIN / READY Jewel Plaque */}
+            <div className="flex-1 min-w-[100px] sm:min-w-[140px] max-w-[235px] mx-1 gold-win-capsule border-2 border-[#fff3bd] rounded-full p-[2px] sm:p-[3px] relative">
+              <span className="hidden sm:block absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_55%,#92400e_100%)] shadow-[0_0_6px_rgba(255,243,189,0.9)]" />
+              <span className="hidden sm:block absolute right-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_55%,#92400e_100%)] shadow-[0_0_6px_rgba(255,243,189,0.9)]" />
+              <div className="relative overflow-hidden rounded-full bg-[linear-gradient(180deg,rgba(7,49,82,0.95)_0%,rgba(3,25,46,0.98)_55%,rgba(2,16,32,0.99)_100%)] border border-[#fef08a]/50 px-2.5 sm:px-5 md:px-7 py-0.5 sm:py-1 text-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.85)]">
+                <div className="pointer-events-none absolute inset-x-3 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/15 to-transparent" />
+                <div className="relative text-xs sm:text-lg md:text-2xl font-black text-white tracking-tight min-h-[16px] sm:min-h-[24px] md:min-h-[28px] flex items-center justify-center tabular-nums drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+                  {displayedWin > 0 ? (
+                    <span className="text-[#fef08a] drop-shadow-[0_0_12px_rgba(251,191,36,0.65)]">
+                      {currencySym}{formatINR(displayedWin, launchSession.currency)}
+                    </span>
+                  ) : (
+                    <span className="font-deco tracking-[0.2em] text-[#fff3bd]">READY</span>
+                  )}
+                </div>
+                <div className="relative text-[6px] sm:text-[8px] md:text-[10px] font-extrabold tracking-[0.28em] text-cyan-200/90 uppercase leading-none">
+                  WIN
                 </div>
               </div>
             </div>
 
-            {/* Mobile Row 2: Symmetric 3-column Action Bar ([i + TURBO] [SPIN] [AUTO + 50L]); Desktop flattens via sm:contents */}
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 w-full sm:contents">
-              {/* Left Cluster on Mobile (i + TURBO); flattened on Desktop */}
-              <div className="flex items-center justify-start gap-1.5 sm:contents">
-                <button
-                  onClick={() => {
-                    soundEngine.playButtonClick();
-                    setShowPaytable(true);
-                  }}
-                  className="p-[2px] rounded-full gold-frame-outer shadow-[0_4px_14px_rgba(0,0,0,0.75)] cursor-pointer transition-transform hover:scale-105 active:scale-95 shrink-0 sm:order-1"
-                  title="Paytable & Rules"
+            {/* Right Group: TURBO + AUTO + Cardinal-Gem SPIN Orb */}
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <button
+                onClick={() => {
+                  soundEngine.playButtonClick();
+                  setTurbo((t) => !t);
+                }}
+                className={`p-[1.5px] rounded-full cursor-pointer transition-transform hover:scale-105 active:scale-95 shrink-0 ${turbo
+                  ? 'bg-gradient-to-b from-[#a5f3fc] via-[#22d3ee] to-[#0e7490] shadow-[0_0_18px_rgba(34,211,238,0.8)]'
+                  : 'bg-gradient-to-b from-[#fff1b8] via-[#d99b26] to-[#7c4a08] shadow-[0_4px_12px_rgba(0,0,0,0.65)]'
+                  }`}
+              >
+                <span
+                  className={`px-2 sm:px-3 md:px-4 h-7 sm:h-9 md:h-10 rounded-full font-bold text-[9px] sm:text-[11px] md:text-xs tracking-wider uppercase flex items-center gap-1 ${turbo
+                    ? 'bg-[linear-gradient(180deg,#0891b2_0%,#0e7490_55%,#164e63_100%)] text-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65)]'
+                    : 'tactile-sea-key text-cyan-100'
+                    }`}
                 >
-                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full tactile-sea-key border border-cyan-200/30 flex items-center justify-center font-serif italic font-black text-base sm:text-xl text-[#fde68a] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-                    i
-                  </span>
-                </button>
+                  <Zap className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${turbo ? 'text-[#fef08a]' : 'text-cyan-200'}`} />
+                  <span>TURBO</span>
+                </span>
+              </button>
 
+              <div className="relative shrink-0">
                 <button
                   onClick={() => {
                     soundEngine.playButtonClick();
-                    setTurbo((t) => !t);
+                    if (autoRemaining > 0) {
+                      setAutoRemaining(0);
+                    } else {
+                      setShowAutoMenu((s) => !s);
+                    }
                   }}
-                  className={`p-[1.5px] rounded-full cursor-pointer transition-transform hover:scale-105 active:scale-95 shrink-0 sm:order-4 ${turbo
-                    ? 'bg-gradient-to-b from-[#a5f3fc] via-[#22d3ee] to-[#0e7490] shadow-[0_0_18px_rgba(34,211,238,0.8)]'
+                  className={`p-[1.5px] rounded-full cursor-pointer transition-transform hover:scale-105 active:scale-95 ${autoRemaining > 0
+                    ? 'bg-gradient-to-b from-[#fef08a] via-[#f43f5e] to-[#881337] shadow-[0_0_18px_rgba(244,63,94,0.8)] animate-pulse'
                     : 'bg-gradient-to-b from-[#fff1b8] via-[#d99b26] to-[#7c4a08] shadow-[0_4px_12px_rgba(0,0,0,0.65)]'
                     }`}
                 >
                   <span
-                    className={`px-2.5 sm:px-3 md:px-4 h-8 sm:h-9 md:h-10 rounded-full font-bold text-[9px] sm:text-[11px] md:text-xs tracking-wider uppercase flex items-center gap-1 sm:gap-1.5 ${turbo
-                      ? 'bg-[linear-gradient(180deg,#0891b2_0%,#0e7490_55%,#164e63_100%)] text-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.65)]'
+                    className={`px-2 sm:px-3 md:px-4 h-7 sm:h-9 md:h-10 rounded-full font-bold text-[9px] sm:text-[11px] md:text-xs tracking-wider uppercase flex items-center gap-1 ${autoRemaining > 0
+                      ? 'bg-[linear-gradient(180deg,#e11d48_0%,#9f1239_60%,#4c0519_100%)] text-white'
                       : 'tactile-sea-key text-cyan-100'
                       }`}
                   >
-                    <Zap className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${turbo ? 'text-[#fef08a]' : 'text-cyan-200'}`} />
-                    <span>TURBO</span>
+                    <RotateCw className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-200" />
+                    <span>{autoRemaining > 0 ? `STOP (${autoRemaining})` : 'AUTO'}</span>
                   </span>
                 </button>
+
+                {showAutoMenu && (
+                  <div className="absolute bottom-11 right-0 bg-[#042236] border-2 border-[#67e8f9] rounded-xl p-2 shadow-2xl flex flex-col gap-1 min-w-[115px] z-50">
+                    <div className="text-[10px] font-bold text-cyan-300 uppercase px-2 py-0.5">
+                      Auto Spins
+                    </div>
+                    {[10, 25, 50, 100].map((count) => (
+                      <button
+                        key={count}
+                        onClick={() => {
+                          soundEngine.playButtonClick();
+                          setShowAutoMenu(false);
+                          setAutoRemaining(count);
+                        }}
+                        className="px-3 py-1.5 rounded-lg hover:bg-cyan-500/25 text-xs font-extrabold text-white text-left cursor-pointer"
+                      >
+                        {count} Spins
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {/* Center Hero Cardinal-Gem Sculpted Gold & Sapphire-Violet Crystal SPIN / SLAM-STOP Orb */}
-              <div className="relative justify-self-center -my-0.5 sm:-my-3 md:-my-4 shrink-0 sm:order-6">
+              {/* Iconic Cardinal-Gem Sculpted Gold & Sapphire-Violet Crystal SPIN / SLAM-STOP Orb */}
+              <div className="relative -my-2.5 sm:-my-3 md:-my-4 shrink-0">
                 {spinPulseKey > 0 && (
                   <span
                     key={spinPulseKey}
@@ -1099,26 +1138,24 @@ function App() {
                   disabled={isBusy && !canSlamStop}
                   aria-label={canSlamStop ? 'Stop Reels' : 'Spin Reels'}
                   title={canSlamStop ? 'Click or Space to Slam-Stop!' : 'Spin Reels (Space)'}
-                  className={`relative w-14 h-14 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] rounded-full p-[3.5px] gold-frame-outer shadow-[0_10px_30px_rgba(0,0,0,0.9),0_0_28px_rgba(251,191,36,0.5)] cursor-pointer transition-transform ${isBusy && !canSlamStop
+                  className={`relative w-12 h-12 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] rounded-full p-[3px] sm:p-[3.5px] gold-frame-outer shadow-[0_10px_30px_rgba(0,0,0,0.9),0_0_28px_rgba(251,191,36,0.5)] cursor-pointer transition-transform ${isBusy && !canSlamStop
                     ? 'opacity-90 cursor-wait'
                     : 'hover:scale-105 active:scale-95'
                     }`}
                 >
-                  {/* Cardinal Pearl & Aqua Gem Studs on the Gold Bezel */}
                   <span className="pointer-events-none absolute -top-0.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#a5f3fc_65%,#0e7490_100%)] shadow-[0_0_6px_rgba(165,243,252,0.95)]" />
                   <span className="pointer-events-none absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#a5f3fc_65%,#0e7490_100%)] shadow-[0_0_6px_rgba(165,243,252,0.95)]" />
                   <span className="pointer-events-none absolute top-1/2 -left-0.5 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_65%,#92400e_100%)] shadow-[0_0_6px_rgba(253,230,138,0.95)]" />
                   <span className="pointer-events-none absolute top-1/2 -right-0.5 -translate-y-1/2 w-2 h-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#fde68a_65%,#92400e_100%)] shadow-[0_0_6px_rgba(253,230,138,0.95)]" />
 
                   <div className="relative overflow-hidden w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_22%,#7c83ff_0%,#312e81_48%,#0d1136_100%)] border-2 border-[#fff3bd] flex items-center justify-center shadow-[inset_0_4px_14px_rgba(165,243,252,0.55),inset_0_-6px_12px_rgba(2,6,23,0.85)]">
-                    {/* Crystal Dome Specular Arc */}
                     <div className="pointer-events-none absolute inset-x-2 top-1 h-1/3 rounded-full bg-gradient-to-b from-white/35 to-transparent" />
                     {canSlamStop ? (
-                      <div className="relative w-5 h-5 sm:w-7 sm:h-7 rounded-md bg-gradient-to-b from-[#fef08a] to-[#f59e0b] border border-white shadow-[0_0_16px_rgba(254,240,138,0.95)] animate-pulse" />
+                      <div className="relative w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7 rounded-md bg-gradient-to-b from-[#fef08a] to-[#f59e0b] border border-white shadow-[0_0_16px_rgba(254,240,138,0.95)] animate-pulse" />
                     ) : (
                       <svg
                         viewBox="0 0 64 64"
-                        className={`relative w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11 text-[#fde68a] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${isBusy ? 'animate-spin-arrows' : ''
+                        className={`relative w-6 h-6 sm:w-9 sm:h-9 md:w-11 md:h-11 text-[#fde68a] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${isBusy ? 'animate-spin-arrows' : ''
                           }`}
                       >
                         <path
@@ -1133,63 +1170,6 @@ function App() {
                     )}
                   </div>
                 </button>
-              </div>
-
-              {/* Right Cluster on Mobile (AUTO + 50 LINES badge); flattened on Desktop */}
-              <div className="flex items-center justify-end gap-1.5 sm:contents">
-                <div className="relative shrink-0 sm:order-5">
-                  <button
-                    onClick={() => {
-                      soundEngine.playButtonClick();
-                      if (autoRemaining > 0) {
-                        setAutoRemaining(0);
-                      } else {
-                        setShowAutoMenu((s) => !s);
-                      }
-                    }}
-                    className={`p-[1.5px] rounded-full cursor-pointer transition-transform hover:scale-105 active:scale-95 ${autoRemaining > 0
-                      ? 'bg-gradient-to-b from-[#fef08a] via-[#f43f5e] to-[#881337] shadow-[0_0_18px_rgba(244,63,94,0.8)] animate-pulse'
-                      : 'bg-gradient-to-b from-[#fff1b8] via-[#d99b26] to-[#7c4a08] shadow-[0_4px_12px_rgba(0,0,0,0.65)]'
-                      }`}
-                  >
-                    <span
-                      className={`px-2.5 sm:px-3 md:px-4 h-8 sm:h-9 md:h-10 rounded-full font-bold text-[9px] sm:text-[11px] md:text-xs tracking-wider uppercase flex items-center gap-1 sm:gap-1.5 ${autoRemaining > 0
-                        ? 'bg-[linear-gradient(180deg,#e11d48_0%,#9f1239_60%,#4c0519_100%)] text-white'
-                        : 'tactile-sea-key text-cyan-100'
-                        }`}
-                    >
-                      <RotateCw className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-200" />
-                      <span>{autoRemaining > 0 ? `STOP (${autoRemaining})` : 'AUTO'}</span>
-                    </span>
-                  </button>
-
-                  {showAutoMenu && (
-                    <div className="absolute bottom-12 right-0 bg-[#042236] border-2 border-[#67e8f9] rounded-xl p-2 shadow-2xl flex flex-col gap-1 min-w-[115px] z-50">
-                      <div className="text-[10px] font-bold text-cyan-300 uppercase px-2 py-0.5">
-                        Auto Spins
-                      </div>
-                      {[10, 25, 50, 100].map((count) => (
-                        <button
-                          key={count}
-                          onClick={() => {
-                            soundEngine.playButtonClick();
-                            setShowAutoMenu(false);
-                            setAutoRemaining(count);
-                          }}
-                          className="px-3 py-1.5 rounded-lg hover:bg-cyan-500/25 text-xs font-extrabold text-white text-left cursor-pointer"
-                        >
-                          {count} Spins
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Compact 50 LINES Jewel Badge balancing the 'i' medallion on Mobile */}
-                <div className="sm:hidden px-2 h-8 rounded-full border border-amber-300/45 bg-[#031c32]/90 flex flex-col items-center justify-center leading-none shrink-0 shadow-[inset_0_1px_4px_rgba(0,0,0,0.8)]">
-                  <span className="text-[10px] font-black text-[#fde68a] leading-none">50</span>
-                  <span className="text-[6px] font-bold tracking-[0.14em] text-cyan-200/85 uppercase mt-0.5">LINES</span>
-                </div>
               </div>
             </div>
           </div>
